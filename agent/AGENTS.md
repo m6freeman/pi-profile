@@ -23,3 +23,16 @@ Before creating a commit in a Python project, run and confirm all of these check
 
 First inspect project documentation, CI workflows, and tool configuration and use the project's established targets/commands when defined. Otherwise run the checks against the project defaults (for example `./.venv/bin/mypy .`, `./.venv/bin/black --check .`, and `./.venv/bin/pytest`). Do not substitute system-installed mypy, Black, or pytest for the local virtual-environment versions. If a required local tool is missing, or a check fails, do not commit; report the issue and ask how to proceed rather than skipping the check or treating it as passed. If there are no tests, omit pytest.
 
+## Least-Disruptive Changes
+
+- Prefer the lowest-impact action that adequately addresses the user's request. Diagnose and explain before changing things; prefer narrow, reversible changes over broad, persistent ones.
+- Preserve existing behavior by default. Removing, replacing, upgrading, or refactoring beyond what the user asked for is scope expansion, not an incidental implementation detail.
+- Before a change with meaningful side effects, compare it with less disruptive alternatives. If the broader change is necessary, explain what it affects and why before proceeding.
+- Keep related changes separable. Avoid bundling a fix with unrelated cleanup, dependency updates, or environment changes unless needed and authorized.
+- After changing things, inspect the result and report any behavior changes or residual side effects.
+
+## Learning From Corrections
+
+- When the user flags avoidable disruption, or you realize a less disruptive path was available, stop and address the impact first. Don't continue with another unrequested fix.
+- Identify the general decision-making mistake behind the incident. If a reusable rule could prevent it, suggest adding that rule to the global instructions or a relevant skill. The suggestion is about improving those instructions, not making another code or configuration change.
+- Don't modify global instructions or skills without the user's approval.
