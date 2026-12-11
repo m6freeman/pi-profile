@@ -14,7 +14,7 @@ Never use an all-inclusive `git add` command or pathspec. This includes `git add
 
 ## Python Pre-Commit Checks
 
-Before creating a commit in a Python project, run and confirm all of these checks pass against the final changes:
+Before creating a commit in a Python project, run and confirm all of these checks pass against the final changes. Batch independent checks into one Bash tool invocation to avoid repeated approval prompts. Run them sequentially while recording each exit status so one failure does not prevent the remaining checks from running. Do not include `git commit` in that batch; review the results first and commit only if the required checks pass.
 
 - **mypy** using the project's local virtual environment.
 - **Black** in check mode using the project's local virtual environment; do not silently reformat as part of a check.
